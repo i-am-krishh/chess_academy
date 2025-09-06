@@ -1,7 +1,7 @@
 const Programs = () => {
     const programs = [
         {
-            level: "Beginner",
+            branch: "Kalamboli Branch",
             title: "Foundation Program",
             subtitle: "Beginner's Gambit",
             duration: "8 weeks",
@@ -19,7 +19,7 @@ const Programs = () => {
             includes: ["Personal coach assignment", "Digital workbook", "Practice games", "Progress tracking"]
         },
         {
-            level: "Intermediate",
+            branch: "Kamothe Branch",
             title: "Tactical Mastery",
             subtitle: "Intermediate Tactics",
             duration: "12 weeks",
@@ -37,7 +37,7 @@ const Programs = () => {
             includes: ["Grandmaster coaching", "Tournament preparation", "Opening database", "Personalized study plan"]
         },
         {
-            level: "Advanced",
+            branch: "Roadpali Branch",
             title: "Elite Training",
             subtitle: "Grandmaster Preparation",
             duration: "16 weeks",
@@ -55,7 +55,7 @@ const Programs = () => {
             includes: ["1-on-1 GM coaching", "Tournament entry fees", "Professional analysis", "Mental training"]
         },
         {
-            level: "Masterclass",
+            branch: "Online Mode",
             title: "Professional Track",
             subtitle: "Title Pursuit",
             duration: "24 weeks",
@@ -74,22 +74,22 @@ const Programs = () => {
         }
     ]
 
-    const getLevelColor = (level) => {
-        switch (level) {
-            case 'Beginner': return 'from-green-500 to-emerald-600'
-            case 'Intermediate': return 'from-blue-500 to-cyan-600'
-            case 'Advanced': return 'from-purple-500 to-violet-600'
-            case 'Masterclass': return 'from-orange-500 to-red-600'
+    const getLevelColor = (branch) => {
+        switch (branch) {
+            case 'Kalamboli Branch': return 'from-green-500 to-emerald-600'
+            case 'Kamothe Branch': return 'from-blue-500 to-cyan-600'
+            case 'Roadpali Branch': return 'from-purple-500 to-violet-600'
+            case 'Online Mode': return 'from-orange-500 to-red-600'
             default: return 'from-gray-500 to-gray-600'
         }
     }
 
-    const getLevelBorder = (level) => {
-        switch (level) {
-            case 'Beginner': return 'border-green-500/30'
-            case 'Intermediate': return 'border-cyan-500/30'
-            case 'Advanced': return 'border-purple-500/30'
-            case 'Masterclass': return 'border-orange-500/30'
+    const getLevelBorder = (branch) => {
+        switch (branch) {
+            case 'Kalamboli Branch': return 'border-green-500/30'
+            case 'Kamothe Branch': return 'border-cyan-500/30'
+            case 'Roadpali Branch': return 'border-purple-500/30'
+            case 'Online Mode': return 'border-orange-500/30'
             default: return 'border-gray-500/30'
         }
     }
@@ -136,12 +136,12 @@ const Programs = () => {
                         {programs.map((program, index) => (
                             <div
                                 key={index}
-                                className={`bg-black/50 backdrop-blur-sm border ${getLevelBorder(program.level)} rounded-2xl p-8 hover-glow group`}
+                                className={`bg-black/50 backdrop-blur-sm border ${getLevelBorder(program.branch)} rounded-2xl p-8 hover-glow group`}
                             >
                                 {/* Program Header */}
                                 <div className="mb-6">
-                                    <div className={`inline-block bg-gradient-to-r ${getLevelColor(program.level)} text-white px-4 py-2 rounded-full text-sm font-bold mb-4`}>
-                                        {program.level} Level
+                                    <div className={`inline-block bg-gradient-to-r ${getLevelColor(program.branch)} text-white px-4 py-2 rounded-full text-sm font-bold mb-4`}>
+                                        {program.branch} 
                                     </div>
                                     <h3 className="font-orbitron text-2xl font-bold text-white mb-2">
                                         {program.title}

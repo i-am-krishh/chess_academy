@@ -14,7 +14,7 @@ const About = () => {
       <section className="py-20 px-4">
         <div className="max-w-6xl mx-auto text-center">
           <h1 className="font-orbitron text-5xl md:text-6xl font-bold text-white mb-8">
-            ABOUT <span className="text-cyan-400">APEX</span>
+            ABOUT <span className="text-cyan-400">Aspire Chess Academy</span>
           </h1>
           <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
             The Apex Chess Academy represents the pinnacle of chess education, where traditional mastery 

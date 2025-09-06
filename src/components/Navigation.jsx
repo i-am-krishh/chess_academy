@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Home, 
-  Info, 
-  BookOpen, 
-  Users, 
-  PenTool, 
-  Mail, 
-  Menu, 
+import { motion, AnimatePresence } from 'framer-motion';
+// import { logo } from '@/../logo.svg'
+import {
+  Home,
+  Info,
+  BookOpen,
+  Users,
+  PenTool,
+  Mail,
+  Menu,
   X,
   Crown,
   Zap
@@ -26,7 +27,7 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
   ]
 
   return (
-    <motion.nav 
+    <motion.nav
       className="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-md border-b border-cyan-500/30"
       initial={{ y: -100 }}
       animate={{ y: 0 }}
@@ -35,15 +36,15 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <motion.div 
+          <motion.div
             className="flex items-center cursor-pointer group"
             onClick={() => setCurrentPage('home')}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
-            <motion.div 
+            <motion.div
               className="text-2xl font-orbitron font-bold text-cyan-400 text-glow flex items-center"
-              animate={{ 
+              animate={{
                 textShadow: [
                   '0 0 10px #00d4ff',
                   '0 0 20px #00d4ff',
@@ -52,10 +53,10 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
               }}
               transition={{ duration: 2, repeat: Infinity }}
             >
-              <Zap className="w-6 h-6 mr-2" />
-              APEX
+              <Crown className="w-6 h-6 mr-2" />
+              Aspire
             </motion.div>
-            <div className="ml-2 text-sm text-gray-300 group-hover:text-cyan-400 transition-colors">
+            <div className="ml-2 text-sm text-gray-300 group-hover:text-cyan-400 transition-colors mt-1.5">
               Chess Academy
             </div>
           </motion.div>
@@ -65,14 +66,13 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
             {navItems.map((item, index) => {
               const IconComponent = item.icon
               return (
-                <motion.button
+                <motion.div
                   key={item.id}
                   onClick={() => setCurrentPage(item.id)}
-                  className={`flex items-center px-3 py-2 text-sm font-medium transition-all duration-300 hover-glow relative ${
-                    currentPage === item.id
+                  className={`flex items-center cursor-pointer text-sm font-medium transition-all duration-300 relative ${currentPage === item.id
                       ? 'text-cyan-400'
                       : 'text-gray-300 hover:text-cyan-400'
-                  }`}
+                    }`}
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 0 }}
                   initial={{ opacity: 0, y: -20 }}
@@ -80,24 +80,26 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
                   transition={{ delay: index * 0.1 }}
                 >
                   <IconComponent className="w-4 h-4 mr-2" />
-                  {item.label}
+                  <span className="hover-glow">{item.label}</span>
+
                   {currentPage === item.id && (
                     <motion.div
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-cyan-400"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 "
                       layoutId="activeTab"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
                       transition={{ duration: 0.3 }}
                     />
                   )}
-                </motion.button>
+                </motion.div>
               )
             })}
           </div>
 
+
           {/* CTA Button */}
           <div className="hidden md:block">
-            <motion.button 
+            <motion.button
               onClick={() => setCurrentPage('contact')}
               className="bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-6 py-2 rounded-lg font-medium hover-glow animate-pulse-glow flex items-center"
               whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(0, 212, 255, 0.8)' }}
@@ -123,7 +125,7 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
         {/* Mobile Navigation */}
         <AnimatePresence>
           {isMenuOpen && (
-            <motion.div 
+            <motion.div
               className="md:hidden bg-black/95 border-t border-cyan-500/30"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
@@ -140,11 +142,10 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
                         setCurrentPage(item.id)
                         setIsMenuOpen(false)
                       }}
-                      className={`flex items-center w-full text-left px-3 py-2 text-base font-medium transition-colors rounded-lg ${
-                        currentPage === item.id
+                      className={`flex items-center w-full text-left px-3 py-2 text-base font-medium transition-colors rounded-lg ${currentPage === item.id
                           ? 'text-cyan-400 bg-cyan-500/10'
                           : 'text-gray-300 hover:text-cyan-400 hover:bg-cyan-500/5'
-                      }`}
+                        }`}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.1 }}
@@ -155,7 +156,7 @@ const Navigation = ({ currentPage, setCurrentPage }) => {
                     </motion.button>
                   )
                 })}
-                <motion.button 
+                <motion.button
                   onClick={() => {
                     setCurrentPage('contact')
                     setIsMenuOpen(false)

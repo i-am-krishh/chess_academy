@@ -128,7 +128,7 @@ const Hero = () => {
           className="text-xl md:text-2xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed"
           variants={itemVariants}
         >
-          Join the elite ranks at The Apex Chess Academy, where cutting-edge training meets 
+          Join the elite ranks at The <Span className="">Aspire Chess Academy</Span>, where cutting-edge training meets 
           timeless strategy to forge tomorrow's grandmasters.
         </motion.p>
 
