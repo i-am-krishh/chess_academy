@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Calendar, MapPin, Trophy, Users, Clock, ExternalLink, Star, Award, X, Grid, List, Eye } from 'lucide-react'
-import axios from 'axios'
+import api from '../../../utils/api'
+import { isValidImageUrl } from '../../../utils/imageUtils'
 
 const Tournaments = () => {
   const [upcomingTournaments, setUpcomingTournaments] = useState([])
@@ -21,13 +22,13 @@ const Tournaments = () => {
         
         console.log('Tournaments: Fetching upcoming tournaments...')
         // Fetch upcoming tournaments
-        const upcomingResponse = await axios.get('/api/tournaments')
+        const upcomingResponse = await api.get('/api/tournaments')
         const upcomingData = upcomingResponse.data.data.filter(tournament => tournament.isActive)
         console.log('Tournaments: Upcoming tournaments:', upcomingData)
         
         console.log('Tournaments: Fetching past tournaments...')
         // Fetch past tournaments with winners
-        const pastResponse = await axios.get('/api/tournaments/past')
+        const pastResponse = await api.get('/api/tournaments/past')
         const pastData = pastResponse.data.data
         console.log('Tournaments: Past tournaments:', pastData)
         
@@ -120,7 +121,7 @@ const Tournaments = () => {
             <div className="flex items-start justify-between mb-6">
               <div className="flex items-start gap-6">
                 <div className="w-24 h-20 rounded-lg overflow-hidden bg-gray-700 flex items-center justify-center flex-shrink-0">
-                  {tournament.posterImage && tournament.posterImage.startsWith('/uploads/') ? (
+                  {tournament.posterImage && isValidImageUrl(tournament.posterImage) ? (
                     <img
                       src={tournament.posterImage}
                       alt={tournament.name}
@@ -316,21 +317,21 @@ const Tournaments = () => {
             <div className="bg-black/50 border border-cyan-500/30 rounded-lg p-4 hover-glow">
               <div className="text-2xl font-orbitron font-bold text-cyan-400 flex items-center justify-center">
                 <Trophy className="w-6 h-6 mr-2" />
-                24+
+                10+
               </div>
               <div className="text-gray-400">Annual Tournaments</div>
             </div>
             <div className="bg-black/50 border border-purple-500/30 rounded-lg p-4 hover-glow">
               <div className="text-2xl font-orbitron font-bold text-purple-400 flex items-center justify-center">
                 <Users className="w-6 h-6 mr-2" />
-                1200+
+                100+
               </div>
               <div className="text-gray-400">Total Participants</div>
             </div>
             <div className="bg-black/50 border border-cyan-500/30 rounded-lg p-4 hover-glow">
               <div className="text-2xl font-orbitron font-bold text-cyan-400 flex items-center justify-center">
                 <Award className="w-6 h-6 mr-2" />
-                $15K+
+                Rs. 5K+
               </div>
               <div className="text-gray-400">Prize Money</div>
             </div>
@@ -419,7 +420,7 @@ const Tournaments = () => {
                 >
                   {/* Tournament Poster */}
                   <div className="w-full h-48 mb-4 rounded-lg overflow-hidden bg-gray-700 flex items-center justify-center relative group">
-                    {tournament.posterImage && tournament.posterImage.startsWith('/uploads/') ? (
+                    {tournament.posterImage && isValidImageUrl(tournament.posterImage) ? (
                       <img
                         src={tournament.posterImage}
                         alt={tournament.name}
@@ -513,7 +514,7 @@ const Tournaments = () => {
                     {/* Poster */}
                     <div className="col-span-1">
                       <div className="w-12 h-10 rounded overflow-hidden bg-gray-700 flex items-center justify-center">
-                        {tournament.posterImage && tournament.posterImage.startsWith('/uploads/') ? (
+                        {tournament.posterImage && isValidImageUrl(tournament.posterImage) ? (
                           <img
                             src={tournament.posterImage}
                             alt={tournament.name}

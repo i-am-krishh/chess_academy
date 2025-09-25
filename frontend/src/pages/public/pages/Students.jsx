@@ -10,7 +10,8 @@ import {
   Calendar,
   Target,
 } from "lucide-react";
-import axios from "axios";
+import api from "../../../utils/api";
+import { isValidImageUrl } from "../../../utils/imageUtils";
 
 const Students = () => {
   const [students, setStudents] = useState([]);
@@ -23,7 +24,7 @@ const Students = () => {
       try {
         setLoading(true);
         setError(null);
-        const response = await axios.get("/api/students");
+        const response = await api.get("/api/students");
 
         // Filter only active students for public display
         const activeStudents = response.data.data.filter(
@@ -125,14 +126,14 @@ const Students = () => {
             <div className="hover-glow rounded-lg border border-cyan-500/30 bg-black/50 p-4">
               <div className="font-orbitron flex items-center justify-center text-2xl font-bold text-cyan-400">
                 <Users className="mr-2 h-6 w-6" />
-                500+
+                100+
               </div>
               <div className="text-gray-400">Active Students</div>
             </div>
             <div className="hover-glow rounded-lg border border-purple-500/30 bg-black/50 p-4">
               <div className="font-orbitron flex items-center justify-center text-2xl font-bold text-purple-400">
                 <Trophy className="mr-2 h-6 w-6" />
-                50+
+                5+
               </div>
               <div className="text-gray-400">Titled Players</div>
             </div>
@@ -146,7 +147,7 @@ const Students = () => {
             <div className="hover-glow rounded-lg border border-purple-500/30 bg-black/50 p-4">
               <div className="font-orbitron flex items-center justify-center text-2xl font-bold text-purple-400">
                 <Award className="mr-2 h-6 w-6" />
-                200+
+                50+
               </div>
               <div className="text-gray-400">Tournament Wins</div>
             </div>
@@ -175,8 +176,7 @@ const Students = () => {
                       className="mb-3 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-gray-700"
                       whileHover={{ scale: 1.1 }}
                     >
-                      {student.image &&
-                      student.image.startsWith("/uploads/") ? (
+                      {student.image && isValidImageUrl(student.image) ? (
                         <img
                           src={student.image}
                           alt={student.name}

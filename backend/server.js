@@ -10,6 +10,7 @@ require('dotenv').config();
 const authRoutes = require('./routes/auth');
 const studentRoutes = require('./routes/students');
 const tournamentRoutes = require('./routes/tournaments');
+const enrollmentRoutes = require('./routes/enrollments');
 
 const app = express();
 
@@ -30,8 +31,8 @@ app.use(limiter);
 // CORS configuration
 const corsOptions = {
   origin: process.env.NODE_ENV === 'production' 
-    ? ['https://aspirechessacademy.com'] 
-    : ['http://localhost:3000', 'http://localhost:5173'],
+    ? ['https://aspire-chess-academy.vercel.app'] 
+    : ['https://aspire-chess-academy.vercel.app', 'http://localhost:5173'],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
@@ -71,6 +72,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use('/api/auth', authRoutes);
 app.use('/api/students', studentRoutes);
 app.use('/api/tournaments', tournamentRoutes);
+app.use('/api/enrollments', enrollmentRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
